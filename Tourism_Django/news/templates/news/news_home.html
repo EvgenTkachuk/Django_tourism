@@ -1,0 +1,25 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}{{ article.title }}{% endblock %}
+
+{% block content %}
+<div class="article-wrapper">
+  <div class="article-content">
+    <div class="features">
+        <h1>Beautiful Travel's Places</h1>
+        {% if news %}
+            {% for el in news %}
+                <div class="alert alert-warning">
+                    <h3>{{ el.title}}</h3>
+                    <p>{{ el.anons }}</p>
+                    <a href="{% url 'news-detail' el.id %}"><button class="btn btn-warning"> Читати статтю </button></a>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>Вибачте,але наразі немає доступних записів!</p>
+        {% endif %}
+        {# Коментарі #}
+    </div>
+  </div>
+</div>
+{% endblock %}

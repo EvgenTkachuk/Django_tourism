@@ -1,0 +1,30 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="article-wrapper">
+  <div class="article-content">
+    <div class="features">
+        <h1>Trevels for your soul</h1>
+
+        <p>Ми створили зручну та ефективну систему для тих, хто цінує комфорт у плануванні подорожей. Наша платформа поєднує найкращі інструменти для туристів та туристичних агентств, щоб зробити пошук, бронювання та супровід подорожей простими та надійними.</p>
+
+        <button class="btn btn-danger">{{"замовити подорож"| upper}}</button>
+
+        {% for el in values %}
+            {% if el == 'Hello' %}
+                <p>{{el|upper}}</p>
+            {% endif %}
+        {% endfor %}
+
+        {{ obj.car }}
+
+           {% for el in obj %}
+            <p>{{ el }}</p>
+        {% endfor %}
+
+    </div>
+  </div>
+</div>
+{% endblock %}
